@@ -113,43 +113,48 @@ bool ObjMesh::readObjFile(const std::string& filename)
         }
         if (oneWord == "f")
         {
-            //qDebug() << "Line is a face "  << QString::fromStdString(oneWord) << " ";
-            int index, normal, uv;
             for (int i = 0; i < 3; i++)
             {
-                sStream >> oneWord;                             //one word read
-                std::stringstream tempWord(oneWord);            //to use getline on this one word
-                std::string segment;                            //the numbers in the f-line
-                std::vector<std::string> segmentArray;          //temp array of the numbers
-                while (std::getline(tempWord, segment, '/'))    //splitting word in segments at /
+                sStream >> oneWord;
+                std::stringstream tempWord(oneWord);
+                std::string segment;
+                std::vector<std::string> segmentArray;
+
+                while (std::getline(tempWord, segment, '/'))
                 {
                     segmentArray.push_back(segment);
                 }
-                index = std::stoi(segmentArray[0]);             //first is vertex
-                if (segmentArray[1] != "")                      //second is uv
-                    uv = std::stoi(segmentArray[1]);
-                else
-                {
-                    Vertex tempVert(tempVertecies[index],
-                                    tempNormals[normal], QVector2D(0.0f, 0.0f));
-                    mVertices.push_back(tempVert);
 
+                // 1. Get vertex index (OBJ is 1-indexed, C++ vectors are 0-indexed)
+                int vertexIndex = std::stoi(segmentArray[0]) - 1;
+
+                // 2. Extract UV or Normal if they exist, otherwise use defaults
+                QVector2D uv(0.0f, 0.0f);
+                QVector3D normal(0.0f, 0.0f, 1.0f);
+
+                if (segmentArray.size() > 1 && !segmentArray[1].empty()) {
+                    int uvIndex = std::stoi(segmentArray[1]) - 1;
+                    if (uvIndex >= 0 && uvIndex < tempUVs.size())
+                        uv = tempUVs[uvIndex];
                 }
 
-                mIndices.push_back(temp_index++);
+                if (segmentArray.size() > 2 && !segmentArray[2].empty()) {
+                    int normalIndex = std::stoi(segmentArray[2]) - 1;
+                    if (normalIndex >= 0 && normalIndex < tempNormals.size())
+                        normal = tempNormals[normalIndex];
+                }
+
+                // 3. Build final vertex and add to mVertices
+                if (vertexIndex >= 0 && vertexIndex < tempVertecies.size())
+                {
+                    Vertex tempVert(tempVertecies[vertexIndex], normal, uv);
+                    mVertices.push_back(tempVert);
+                    mIndices.push_back(temp_index++);
+                }
             }
+            drawType = 1; // 0 = Triangle pipeline (mPipeline1)
             continue;
         }
-    }
-    if(mVertices.empty() && !tempVertecies.empty())
-    {
-        for(const auto&v:tempVertecies)
-        {
-            Vertex vert(v, QVector3D(0, 0, 1), QVector2D(0, 0));
-            mVertices.push_back(vert);
-            mIndices.push_back(temp_index++);
-        }
-        drawType = 1;
     }
 
     // beeing a nice boy and closing the file after use

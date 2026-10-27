@@ -23,9 +23,9 @@ Renderer::Renderer(QVulkanWindow *w, bool msaa)
 
 
     mObjects.push_back((new WorldAxis()));
-    mObjects.push_back(new ObjMesh(assetPath + "lasdata.obj"));
+    mObjects.push_back(new ObjMesh(assetPath + "terrain.obj"));
     mObjects.at(0)->setName("axis");
-    mObjects.at(1)->setName("lasdata");
+    mObjects.at(1)->setName("terrain");
     mObjects.at(1)->rotate(-90,1,0,0);
     mObjects.at(1)->scale(1.0);
 
@@ -197,7 +197,7 @@ void Renderer::initResources()
     // **** Rasterizer **** - takes the geometry and turns it into fragments
     VkPipelineRasterizationStateCreateInfo rasterization{};
     rasterization.sType = VK_STRUCTURE_TYPE_PIPELINE_RASTERIZATION_STATE_CREATE_INFO;
-    rasterization.polygonMode = VK_POLYGON_MODE_FILL;           // VK_POLYGON_MODE_LINE will make a wireframe;
+    rasterization.polygonMode = VK_POLYGON_MODE_LINE;           // VK_POLYGON_MODE_LINE will make a wireframe;
     rasterization.cullMode = VK_CULL_MODE_NONE;                 // VK_CULL_MODE_BACK_BIT will cull backsides
     rasterization.frontFace = VK_FRONT_FACE_COUNTER_CLOCKWISE;  // Front face is counter clockwise - could be clockwise with VK_FRONT_FACE_CLOCKWISE
     rasterization.lineWidth = 1.0f;                             // Not important for VK_POLYGON_MODE_FILL
@@ -247,9 +247,9 @@ void Renderer::initResources()
 
     //Making a pipeline for drawing lines
     mColorMaterial.pipeline = mPipeline1;                       // reusing most of the settings from the first pipeline
-    inputAssembly.topology = VK_PRIMITIVE_TOPOLOGY_POINT_LIST;   // draw lines
-    rasterization.polygonMode = VK_POLYGON_MODE_FILL;           // VK_POLYGON_MODE_LINE will make a wireframe; VK_POLYGON_MODE_FILL
-    rasterization.lineWidth = 5.0f;
+    inputAssembly.topology = VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST;   // draw lines
+    rasterization.polygonMode = VK_POLYGON_MODE_LINE;           // VK_POLYGON_MODE_LINE will make a wireframe; VK_POLYGON_MODE_FILL
+    rasterization.lineWidth = 0.5f;
     pipelineInfo.pInputAssemblyState = &inputAssembly;
     pipelineInfo.pStages = shaderStagesC;
     result = mDeviceFunctions->vkCreateGraphicsPipelines(logicalDevice, mPipelineCache, 1, &pipelineInfo, nullptr, &mColorMaterial.pipeline);

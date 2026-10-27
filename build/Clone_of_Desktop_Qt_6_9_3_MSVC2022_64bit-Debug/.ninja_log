@@ -1,39 +1,72 @@
 # ninja log v6
+26	131	8147779479735923	A:/School/Vizualisation and Simulation/Comps/ViSM_Comp2/build/Clone_of_Desktop_Qt_6_9_3_MSVC2022_64bit-Debug/CMakeFiles/PreBuildCommandCF	bf3d194cedae022
 242	2349	8147697687261752	CMakeFiles/ViSM_Comp2.dir/main.cpp.obj	ac6d93cf2694d519
-29	243	8147698212546518	A:/School/Vizualisation and Simulation/Comps/ViSM_Comp2/build/Clone_of_Desktop_Qt_6_9_3_MSVC2022_64bit-Debug/CMakeFiles/PreBuildCommandCF	bf3d194cedae022
+41	153	8147779479880931	CMakeFiles/PreBuildCommandTF	b69e7de7b7b99f5c
 486	2494	8147695985761865	CMakeFiles/ViSM_Comp2.dir/Camera.cpp.obj	304cc8d5826e4539
 474	3105	8147695985636880	CMakeFiles/ViSM_Comp2.dir/ViSM_Comp2_autogen/mocs_compilation.cpp.obj	803248c7b2529649
-867	1037	8147698220932565	ViSM_Comp2.exe	2518729f9b88fb38
-52	237	8147698212776501	CMakeFiles/PreBuildCommandTF	b69e7de7b7b99f5c
-29	243	8147698212546518	CMakeFiles/PreBuildCommandCF	bf3d194cedae022
-52	237	8147698212776501	A:/School/Vizualisation and Simulation/Comps/ViSM_Comp2/build/Clone_of_Desktop_Qt_6_9_3_MSVC2022_64bit-Debug/CMakeFiles/PreBuildCommandTF	b69e7de7b7b99f5c
-43	226	8147698212691512	CMakeFiles/PreBuildCommandCV	d6ad728f59cdf605
+2403	2563	8147779503498650	ViSM_Comp2.exe	2518729f9b88fb38
+41	153	8147779479880931	A:/School/Vizualisation and Simulation/Comps/ViSM_Comp2/build/Clone_of_Desktop_Qt_6_9_3_MSVC2022_64bit-Debug/CMakeFiles/PreBuildCommandTF	b69e7de7b7b99f5c
+26	131	8147779479735923	CMakeFiles/PreBuildCommandCF	bf3d194cedae022
 507	2938	8147695985966944	CMakeFiles/ViSM_Comp2.dir/WorldAxis.cpp.obj	16108fd98a16035a
-43	226	8147698212691512	A:/School/Vizualisation and Simulation/Comps/ViSM_Comp2/build/Clone_of_Desktop_Qt_6_9_3_MSVC2022_64bit-Debug/CMakeFiles/PreBuildCommandCV	d6ad728f59cdf605
-60	271	8147698212856509	CMakeFiles/PreBuildCommandTV	67177e2af86c1791
-60	271	8147698212856509	A:/School/Vizualisation and Simulation/Comps/ViSM_Comp2/build/Clone_of_Desktop_Qt_6_9_3_MSVC2022_64bit-Debug/CMakeFiles/PreBuildCommandTV	67177e2af86c1791
-127	242	8147697686115679	ViSM_Comp2_autogen/mocs_compilation.cpp	28bd6524c41a35a
-127	242	8147697686115679	ViSM_Comp2_autogen/timestamp	28bd6524c41a35a
-127	242	8147697686115679	A:/School/Vizualisation and Simulation/Comps/ViSM_Comp2/build/Clone_of_Desktop_Qt_6_9_3_MSVC2022_64bit-Debug/ViSM_Comp2_autogen/timestamp	28bd6524c41a35a
-127	242	8147697686115679	A:/School/Vizualisation and Simulation/Comps/ViSM_Comp2/build/Clone_of_Desktop_Qt_6_9_3_MSVC2022_64bit-Debug/ViSM_Comp2_autogen/mocs_compilation.cpp	28bd6524c41a35a
-271	324	8147698215404806	.qt/rcc/qrc_ViSM_Comp2.cpp	2b359208c687ffb3
-271	324	8147698215404806	A:/School/Vizualisation and Simulation/Comps/ViSM_Comp2/build/Clone_of_Desktop_Qt_6_9_3_MSVC2022_64bit-Debug/.qt/rcc/qrc_ViSM_Comp2.cpp	2b359208c687ffb3
-324	867	8147698215495361	CMakeFiles/ViSM_Comp2.dir/build/Clone_of_Desktop_Qt_6_9_3_MSVC2022_64bit-Debug/.qt/rcc/qrc_ViSM_Comp2.cpp.obj	90eea2060019ff4e
+35	146	8147779479820925	CMakeFiles/PreBuildCommandCV	d6ad728f59cdf605
+35	146	8147779479820925	A:/School/Vizualisation and Simulation/Comps/ViSM_Comp2/build/Clone_of_Desktop_Qt_6_9_3_MSVC2022_64bit-Debug/CMakeFiles/PreBuildCommandCV	d6ad728f59cdf605
+47	150	8147779479945940	CMakeFiles/PreBuildCommandTV	67177e2af86c1791
+154	276	8147779481006021	ViSM_Comp2_autogen/mocs_compilation.cpp	28bd6524c41a35a
+47	150	8147779479945940	A:/School/Vizualisation and Simulation/Comps/ViSM_Comp2/build/Clone_of_Desktop_Qt_6_9_3_MSVC2022_64bit-Debug/CMakeFiles/PreBuildCommandTV	67177e2af86c1791
+154	276	8147779481006021	ViSM_Comp2_autogen/timestamp	28bd6524c41a35a
+154	276	8147779481006021	A:/School/Vizualisation and Simulation/Comps/ViSM_Comp2/build/Clone_of_Desktop_Qt_6_9_3_MSVC2022_64bit-Debug/ViSM_Comp2_autogen/timestamp	28bd6524c41a35a
+154	276	8147779481006021	A:/School/Vizualisation and Simulation/Comps/ViSM_Comp2/build/Clone_of_Desktop_Qt_6_9_3_MSVC2022_64bit-Debug/ViSM_Comp2_autogen/mocs_compilation.cpp	28bd6524c41a35a
+276	312	8147779482536304	.qt/rcc/qrc_ViSM_Comp2.cpp	2b359208c687ffb3
+276	312	8147779482536304	A:/School/Vizualisation and Simulation/Comps/ViSM_Comp2/build/Clone_of_Desktop_Qt_6_9_3_MSVC2022_64bit-Debug/.qt/rcc/qrc_ViSM_Comp2.cpp	2b359208c687ffb3
+317	809	8147779482641213	CMakeFiles/ViSM_Comp2.dir/build/Clone_of_Desktop_Qt_6_9_3_MSVC2022_64bit-Debug/.qt/rcc/qrc_ViSM_Comp2.cpp.obj	90eea2060019ff4e
 499	2155	8147695985886938	CMakeFiles/ViSM_Comp2.dir/Vertex.cpp.obj	9f4c15394526dfbf
 502	2928	8147695985926939	CMakeFiles/ViSM_Comp2.dir/VisualObj.cpp.obj	fc36993a1e229f70
-491	3053	8147695985806929	CMakeFiles/ViSM_Comp2.dir/ObjMesh.cpp.obj	89cce448415ef95
-482	3113	8147695985721859	CMakeFiles/ViSM_Comp2.dir/VWindow.cpp.obj	20fcb9a8d3684603
-495	3302	8147695985851938	CMakeFiles/ViSM_Comp2.dir/Renderer.cpp.obj	660d7890ed6e7754
-478	3523	8147695985681877	CMakeFiles/ViSM_Comp2.dir/MainWindow.cpp.obj	e044a49c830abe6a
-15	104	8147712094395596	CMakeFiles/PreBuildCommandCF	bf3d194cedae022
-15	104	8147712094395596	A:/School/Vizualisation and Simulation/Comps/ViSM_Comp2/build/Clone_of_Desktop_Qt_6_9_3_MSVC2022_64bit-Debug/CMakeFiles/PreBuildCommandCF	bf3d194cedae022
-22	112	8147712094465597	CMakeFiles/PreBuildCommandCV	d6ad728f59cdf605
-22	112	8147712094465597	A:/School/Vizualisation and Simulation/Comps/ViSM_Comp2/build/Clone_of_Desktop_Qt_6_9_3_MSVC2022_64bit-Debug/CMakeFiles/PreBuildCommandCV	d6ad728f59cdf605
-28	118	8147712094525586	CMakeFiles/PreBuildCommandTF	b69e7de7b7b99f5c
-28	118	8147712094525586	A:/School/Vizualisation and Simulation/Comps/ViSM_Comp2/build/Clone_of_Desktop_Qt_6_9_3_MSVC2022_64bit-Debug/CMakeFiles/PreBuildCommandTF	b69e7de7b7b99f5c
-34	123	8147712094585596	CMakeFiles/PreBuildCommandTV	67177e2af86c1791
-34	123	8147712094585596	A:/School/Vizualisation and Simulation/Comps/ViSM_Comp2/build/Clone_of_Desktop_Qt_6_9_3_MSVC2022_64bit-Debug/CMakeFiles/PreBuildCommandTV	67177e2af86c1791
-123	229	8147712095470699	ViSM_Comp2_autogen/timestamp	28bd6524c41a35a
-123	229	8147712095470699	ViSM_Comp2_autogen/mocs_compilation.cpp	28bd6524c41a35a
-123	229	8147712095470699	A:/School/Vizualisation and Simulation/Comps/ViSM_Comp2/build/Clone_of_Desktop_Qt_6_9_3_MSVC2022_64bit-Debug/ViSM_Comp2_autogen/timestamp	28bd6524c41a35a
-123	229	8147712095470699	A:/School/Vizualisation and Simulation/Comps/ViSM_Comp2/build/Clone_of_Desktop_Qt_6_9_3_MSVC2022_64bit-Debug/ViSM_Comp2_autogen/mocs_compilation.cpp	28bd6524c41a35a
+253	2289	8147777531555888	CMakeFiles/ViSM_Comp2.dir/ObjMesh.cpp.obj	89cce448415ef95
+258	1854	8147734303933377	CMakeFiles/ViSM_Comp2.dir/VWindow.cpp.obj	20fcb9a8d3684603
+312	2403	8147779482591214	CMakeFiles/ViSM_Comp2.dir/Renderer.cpp.obj	660d7890ed6e7754
+251	2291	8147734303868396	CMakeFiles/ViSM_Comp2.dir/MainWindow.cpp.obj	e044a49c830abe6a
+20	128	8147780337843628	CMakeFiles/PreBuildCommandCF	bf3d194cedae022
+20	128	8147780337843628	A:/School/Vizualisation and Simulation/Comps/ViSM_Comp2/build/Clone_of_Desktop_Qt_6_9_3_MSVC2022_64bit-Debug/CMakeFiles/PreBuildCommandCF	bf3d194cedae022
+28	138	8147780337918643	CMakeFiles/PreBuildCommandCV	d6ad728f59cdf605
+28	138	8147780337918643	A:/School/Vizualisation and Simulation/Comps/ViSM_Comp2/build/Clone_of_Desktop_Qt_6_9_3_MSVC2022_64bit-Debug/CMakeFiles/PreBuildCommandCV	d6ad728f59cdf605
+40	141	8147780338043635	CMakeFiles/PreBuildCommandTV	67177e2af86c1791
+40	141	8147780338043635	A:/School/Vizualisation and Simulation/Comps/ViSM_Comp2/build/Clone_of_Desktop_Qt_6_9_3_MSVC2022_64bit-Debug/CMakeFiles/PreBuildCommandTV	67177e2af86c1791
+34	142	8147780337978642	CMakeFiles/PreBuildCommandTF	b69e7de7b7b99f5c
+34	142	8147780337978642	A:/School/Vizualisation and Simulation/Comps/ViSM_Comp2/build/Clone_of_Desktop_Qt_6_9_3_MSVC2022_64bit-Debug/CMakeFiles/PreBuildCommandTF	b69e7de7b7b99f5c
+142	264	8147780339058756	ViSM_Comp2_autogen/timestamp	28bd6524c41a35a
+142	264	8147780339058756	ViSM_Comp2_autogen/mocs_compilation.cpp	28bd6524c41a35a
+142	264	8147780339058756	A:/School/Vizualisation and Simulation/Comps/ViSM_Comp2/build/Clone_of_Desktop_Qt_6_9_3_MSVC2022_64bit-Debug/ViSM_Comp2_autogen/timestamp	28bd6524c41a35a
+142	264	8147780339058756	A:/School/Vizualisation and Simulation/Comps/ViSM_Comp2/build/Clone_of_Desktop_Qt_6_9_3_MSVC2022_64bit-Debug/ViSM_Comp2_autogen/mocs_compilation.cpp	28bd6524c41a35a
+265	2521	8147780340289817	CMakeFiles/ViSM_Comp2.dir/Renderer.cpp.obj	660d7890ed6e7754
+2521	2676	8147780362850033	ViSM_Comp2.exe	2518729f9b88fb38
+36	147	8147780965450796	CMakeFiles/PreBuildCommandTF	b69e7de7b7b99f5c
+36	147	8147780965450796	A:/School/Vizualisation and Simulation/Comps/ViSM_Comp2/build/Clone_of_Desktop_Qt_6_9_3_MSVC2022_64bit-Debug/CMakeFiles/PreBuildCommandTF	b69e7de7b7b99f5c
+28	156	8147780965375792	CMakeFiles/PreBuildCommandCV	d6ad728f59cdf605
+28	156	8147780965375792	A:/School/Vizualisation and Simulation/Comps/ViSM_Comp2/build/Clone_of_Desktop_Qt_6_9_3_MSVC2022_64bit-Debug/CMakeFiles/PreBuildCommandCV	d6ad728f59cdf605
+21	160	8147780965300793	CMakeFiles/PreBuildCommandCF	bf3d194cedae022
+21	160	8147780965300793	A:/School/Vizualisation and Simulation/Comps/ViSM_Comp2/build/Clone_of_Desktop_Qt_6_9_3_MSVC2022_64bit-Debug/CMakeFiles/PreBuildCommandCF	bf3d194cedae022
+43	176	8147780965520790	CMakeFiles/PreBuildCommandTV	67177e2af86c1791
+43	176	8147780965520790	A:/School/Vizualisation and Simulation/Comps/ViSM_Comp2/build/Clone_of_Desktop_Qt_6_9_3_MSVC2022_64bit-Debug/CMakeFiles/PreBuildCommandTV	67177e2af86c1791
+176	295	8147780966850921	ViSM_Comp2_autogen/timestamp	28bd6524c41a35a
+176	295	8147780966850921	ViSM_Comp2_autogen/mocs_compilation.cpp	28bd6524c41a35a
+176	295	8147780966850921	A:/School/Vizualisation and Simulation/Comps/ViSM_Comp2/build/Clone_of_Desktop_Qt_6_9_3_MSVC2022_64bit-Debug/ViSM_Comp2_autogen/timestamp	28bd6524c41a35a
+176	295	8147780966850921	A:/School/Vizualisation and Simulation/Comps/ViSM_Comp2/build/Clone_of_Desktop_Qt_6_9_3_MSVC2022_64bit-Debug/ViSM_Comp2_autogen/mocs_compilation.cpp	28bd6524c41a35a
+295	329	8147780968326131	.qt/rcc/qrc_ViSM_Comp2.cpp	2b359208c687ffb3
+295	329	8147780968326131	A:/School/Vizualisation and Simulation/Comps/ViSM_Comp2/build/Clone_of_Desktop_Qt_6_9_3_MSVC2022_64bit-Debug/.qt/rcc/qrc_ViSM_Comp2.cpp	2b359208c687ffb3
+334	809	8147780968426140	CMakeFiles/ViSM_Comp2.dir/build/Clone_of_Desktop_Qt_6_9_3_MSVC2022_64bit-Debug/.qt/rcc/qrc_ViSM_Comp2.cpp.obj	90eea2060019ff4e
+329	2442	8147780968381133	CMakeFiles/ViSM_Comp2.dir/Renderer.cpp.obj	660d7890ed6e7754
+2443	2594	8147780989517713	ViSM_Comp2.exe	2518729f9b88fb38
+19	119	8147783318911223	CMakeFiles/PreBuildCommandCF	bf3d194cedae022
+19	119	8147783318911223	A:/School/Vizualisation and Simulation/Comps/ViSM_Comp2/build/Clone_of_Desktop_Qt_6_9_3_MSVC2022_64bit-Debug/CMakeFiles/PreBuildCommandCF	bf3d194cedae022
+32	124	8147783319046232	CMakeFiles/PreBuildCommandTF	b69e7de7b7b99f5c
+32	124	8147783319046232	A:/School/Vizualisation and Simulation/Comps/ViSM_Comp2/build/Clone_of_Desktop_Qt_6_9_3_MSVC2022_64bit-Debug/CMakeFiles/PreBuildCommandTF	b69e7de7b7b99f5c
+26	125	8147783318981218	CMakeFiles/PreBuildCommandCV	d6ad728f59cdf605
+26	125	8147783318981218	A:/School/Vizualisation and Simulation/Comps/ViSM_Comp2/build/Clone_of_Desktop_Qt_6_9_3_MSVC2022_64bit-Debug/CMakeFiles/PreBuildCommandCV	d6ad728f59cdf605
+38	134	8147783319101224	CMakeFiles/PreBuildCommandTV	67177e2af86c1791
+38	134	8147783319101224	A:/School/Vizualisation and Simulation/Comps/ViSM_Comp2/build/Clone_of_Desktop_Qt_6_9_3_MSVC2022_64bit-Debug/CMakeFiles/PreBuildCommandTV	67177e2af86c1791
+134	247	8147783320066343	ViSM_Comp2_autogen/timestamp	28bd6524c41a35a
+134	247	8147783320066343	ViSM_Comp2_autogen/mocs_compilation.cpp	28bd6524c41a35a
+134	247	8147783320066343	A:/School/Vizualisation and Simulation/Comps/ViSM_Comp2/build/Clone_of_Desktop_Qt_6_9_3_MSVC2022_64bit-Debug/ViSM_Comp2_autogen/timestamp	28bd6524c41a35a
+134	247	8147783320066343	A:/School/Vizualisation and Simulation/Comps/ViSM_Comp2/build/Clone_of_Desktop_Qt_6_9_3_MSVC2022_64bit-Debug/ViSM_Comp2_autogen/mocs_compilation.cpp	28bd6524c41a35a
+248	2227	8147783321196541	CMakeFiles/ViSM_Comp2.dir/ObjMesh.cpp.obj	89cce448415ef95
+2227	2365	8147783340989361	ViSM_Comp2.exe	2518729f9b88fb38
