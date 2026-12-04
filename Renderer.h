@@ -38,6 +38,8 @@ public:
     std::vector<VisualObject*>& getObjects() { return mObjects; }
     std::unordered_map<std::string, VisualObject*>& getMap() { return mMap; }
 
+    QVector3D mBallVelocity{ 0.f, 0.f, 0.f };
+
 protected:
 
     //Creates the Vulkan shader module from the precompiled shader files in .spv format

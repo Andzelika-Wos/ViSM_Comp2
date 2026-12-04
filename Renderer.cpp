@@ -29,6 +29,12 @@ Renderer::Renderer(QVulkanWindow *w, bool msaa)
     mObjects.at(1)->rotate(-90,1,0,0);
     mObjects.at(1)->scale(1.0);
 
+    // Rolling ball
+    mObjects.push_back(new ObjMesh(assetPath + "sphere.obj"));
+    mObjects.at(2)->setName("Ball");
+    mObjects.at(2)->scale(1.f);
+    mObjects.at(2)->move(30.f, 8.f, -10.f);
+
 
     // **************************************
     // Objects in optional map
@@ -37,7 +43,8 @@ Renderer::Renderer(QVulkanWindow *w, bool msaa)
         mMap.insert(std::pair<std::string, VisualObject*>{(*it)->getName(),*it});
 
     //Inital position of the camera
-    mCamera.setPosition(QVector3D(-0.5, -0.5, -8));
+    mCamera.setPosition(QVector3D(-10, -50, -50));
+    mCamera.pitch(50);
 
     //Need access to our VulkanWindow so making a convenience pointer
     mVulkanWindow = dynamic_cast<VulkanWindow*>(w);
@@ -289,10 +296,145 @@ void Renderer::initSwapChainResources()
     mCamera.perspective(45.0f, sz.width() / (float) sz.height(), 0.01f, 500.0f);
 }
 
+static bool sampleTerrainAtXZ(VisualObject* terrain, float x, float z,
+                              float& outY, QVector3D& outNormal)
+{
+    const auto& verts = terrain->getVertices();
+    const auto& indices = terrain->getIndices();
+    const QMatrix4x4 model = terrain->getMatrix();
+
+    size_t triCount = indices.empty() ? verts.size() / 3 : indices.size() / 3;
+
+    for (size_t i = 0; i < triCount; ++i)
+    {
+        uint32_t i0 = indices.empty() ? i * 3 + 0 : indices[i * 3 + 0];
+        uint32_t i1 = indices.empty() ? i * 3 + 1 : indices[i * 3 + 1];
+        uint32_t i2 = indices.empty() ? i * 3 + 2 : indices[i * 3 + 2];
+
+        // Transform local OBJ vertices into world space (accounts for rotate(-90, 1, 0, 0))
+        QVector3D p0 = model.map(QVector3D(verts[i0].x, verts[i0].y, verts[i0].z));
+        QVector3D p1 = model.map(QVector3D(verts[i1].x, verts[i1].y, verts[i1].z));
+        QVector3D p2 = model.map(QVector3D(verts[i2].x, verts[i2].y, verts[i2].z));
+
+        // Barycentric coordinates in XZ plane
+        float det = (p1.z() - p2.z()) * (p0.x() - p2.x()) + (p2.x() - p1.x()) * (p0.z() - p2.z());
+        if (std::abs(det) < 1e-4f) continue;
+
+        float u = ((p1.z() - p2.z()) * (x - p2.x()) + (p2.x() - p1.x()) * (z - p2.z())) / det;
+        float v = ((p2.z() - p0.z()) * (x - p2.x()) + (p0.x() - p2.x()) * (z - p2.z())) / det;
+        float w = 1.0f - u - v;
+
+        if (u >= -1e-4f && v >= -1e-4f && w >= -1e-4f)
+        {
+            outY = u * p0.y() + v * p1.y() + w * p2.y();
+            outNormal = QVector3D::crossProduct(p1 - p0, p2 - p0).normalized();
+            if (outNormal.y() < 0.f) outNormal = -outNormal; // ensure normal points up
+            return true;
+        }
+    }
+    return false;
+}
+
 void Renderer::startNextFrame()
 {
     //Handeling input from keyboard and mouse is done in VulkanWindow
     //Has to be done each frame to get smooth movement
+    VisualObject* terrain = mMap["terrain"];
+    VisualObject* ball = mMap["Ball"];
+
+    if (terrain && ball)
+    {
+        QVector3D pos = ball->getPosition();
+        float groundY = pos.y();
+        QVector3D normal(0.f, 1.f, 0.f);
+
+        bool hitTerrain = sampleTerrainAtXZ(terrain, pos.x(), pos.z(), groundY, normal);
+
+        static int logFrameCounter = 0;
+        ++logFrameCounter;
+
+        // Log every 10th frame, or immediately if velocity jumps above 5.0 units/sec
+        if (logFrameCounter % 10 == 0 || mBallVelocity.length() > 5.0f)
+        {
+            qDebug().nospace()
+            << "frame=" << logFrameCounter
+            << " hit=" << hitTerrain
+            << " pos=(" << pos.x() << ", " << pos.y() << ", " << pos.z() << ")"
+            << " groundY=" << groundY
+            << " normal=(" << normal.x() << ", " << normal.y() << ", " << normal.z() << ")"
+            << " vel=(" << mBallVelocity.x() << ", " << mBallVelocity.y() << ", " << mBallVelocity.z() << ")"
+            << " speed=" << mBallVelocity.length();
+        }
+
+        if (hitTerrain)
+        {
+            // 1. Keep the ball resting on top of the terrain surface (adjust 0.5f to your ball's radius)
+            const float ballRadius = 0.5f;
+            float desiredY = groundY + ballRadius;
+            float deltaY = desiredY - pos.y();
+
+            // Limit sudden downward drops per frame so cliffs cannot yank the ball down rapidly
+            const float maxDropPerFrame = 0.25f;
+            if (deltaY < -maxDropPerFrame) {
+                deltaY = -maxDropPerFrame;
+            }
+
+            ball->move(0.f, deltaY, 0.f);
+            pos = ball->getPosition();
+
+            // If terrain suddenly dropped more than 2.0 units below the ball, stop rolling
+            if (desiredY - pos.y() < -2.0f) {
+                mBallVelocity = QVector3D(0.f, 0.f, 0.f);
+            }
+
+            static bool hasLastPos = false;
+            static QVector3D lastPos;
+
+            if (hasLastPos && (pos - lastPos).length() > 1.0f)
+            {
+                qWarning() << "Large position jump detected from" << lastPos << "to" << pos;
+                ball->setPosition(lastPos.x(), lastPos.y(), lastPos.z());
+                pos = ball->getPosition();
+                mBallVelocity = QVector3D(0.f, 0.f, 0.f);
+            }
+
+            // 2. Accelerate downhill based on surface normal (g = 9.81)
+            const float g = 9.81f;
+            const float dt = 1.0f / 60.0f; // or measure real deltaTime with std::chrono
+            QVector3D slopeAcc(g * normal.x() * normal.y(), 0.f, g * normal.z() * normal.y());
+
+            mBallVelocity += slopeAcc * dt;
+            mBallVelocity *= 0.985f; // light rolling friction
+
+            const float maxSpeed = 8.0f; // tune to your terrain scale
+            if (mBallVelocity.length() > maxSpeed) {
+                mBallVelocity = mBallVelocity.normalized() * maxSpeed;
+            }
+
+            // 3. Move ball and visually spin it in the direction of travel
+            QVector3D step = mBallVelocity * dt;
+            ball->move(step.x(), 0.f, step.z());
+
+            float speed = step.length();
+            if (speed > 0.0001f)
+            {
+                //QVector3D rollAxis = QVector3D::crossProduct(QVector3D(0.f, 1.f, 0.f), step).normalized();
+                //float angleDeg = qRadiansToDegrees(speed / ballRadius);
+                //ball->rotate(angleDeg, rollAxis.x(), rollAxis.y(), rollAxis.z());
+            }
+
+            if (normal.y() < 0.7f)
+            {
+                mBallVelocity = QVector3D(0.f, 0.f, 0.f);
+            }
+        }
+        else
+        {
+            // Stop rolling if the ball leaves the terrain mesh
+            mBallVelocity = QVector3D(0.f, 0.f, 0.f);
+        }
+    }
+
     mVulkanWindow->handleInput();
     mCamera.update();               //input can have moved the camera
 
@@ -521,6 +663,10 @@ void Renderer::createIndexBuffer(const VkDeviceSize uniformAlignment, VisualObje
 
 BufferHandle Renderer::createGeneralBuffer(const VkDeviceSize size, VkBufferUsageFlags usage, VkMemoryPropertyFlags properties)
 {
+    qDebug() << "createGeneralBuffer -> size:" << size
+             << "usage:" << usage
+             << "properties:" << properties;
+
     BufferHandle bufferHandle{};
 
     VkBufferCreateInfo bufferInfo{};
